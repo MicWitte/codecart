@@ -3,7 +3,7 @@
  */
 
 // Verander deze testwaarden gerust om verschillende situaties (edge cases!) te testen:
-const stock = 4;
+const stock = 10;
 const requestedQuantity = 2;
 const isAccountBlocked = false;
 
@@ -37,9 +37,9 @@ if (stock === 0) {
 } else if (requestedQuantity > stock) {
   deliveryMessage = 'Onvoldoende voorraad voor dit aantal';
 } else if (stock < 5) {
-  deliveryMessage = 'Laatste stuks! Morgen in huis'
+  deliveryMessage = 'Laatste stuks! Morgen in huis';
 } else {
-  deliveryMessage = 'Direct uit voorraad leverbaar'
+  deliveryMessage = 'Direct uit voorraad leverbaar';
 }
 
 
