@@ -3,7 +3,7 @@
  */
 
 // Verander deze testwaarden gerust om verschillende situaties (edge cases!) te testen:
-const stock = 3;
+const stock = 4;
 const requestedQuantity = 2;
 const isAccountBlocked = false;
 
@@ -29,6 +29,19 @@ console.log('Bestelling toegestaan?', canOrder);
 let deliveryMessage = '';
 
 // TODO: Vul hier je if / else if / else in:
+
+if (stock === 0) {
+  deliveryMessage = 'Niet leverbaar';
+} else if (requestedQuantity <= 0) {
+  deliveryMessage = 'Ongeldig aantal';
+} else if (requestedQuantity > stock) {
+  deliveryMessage = 'Onvoldoende voorraad voor dit aantal';
+} else if (stock < 5) {
+  deliveryMessage = 'Laatste stuks! Morgen in huis'
+} else {
+  deliveryMessage = 'Direct uit voorraad leverbaar'
+}
+
 
 console.log('Leverstatus:', deliveryMessage);
 
