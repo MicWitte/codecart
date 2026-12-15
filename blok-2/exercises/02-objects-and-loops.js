@@ -38,3 +38,13 @@ console.log('Op voorraad:', getInStockNamesWithLoop(products));
 // (Verwachte uitkomst met bovenstaande products: 1043.75)
 
 // Schrijf hieronder jouw functie en test hem met console.log:
+function calculateTotalStockValue(productList) {
+  let totalAmount = 0;
+  for (const product of productList ) {
+    const productSum = product.price * product.stock;
+    totalAmount+= productSum
+  }
+  return totalAmount;
+}
+
+console.log('totalAmount: ', calculateTotalStockValue(products))
