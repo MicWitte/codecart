@@ -13,7 +13,7 @@
  * - Template string `` `€${finalTotal.toFixed(2)}` `` -> tekst met variabele én altijd 2 decimalen.
  * - Naslag: https://javascript.info/ifelse · https://javascript.info/logical-operators
  */
-
+ 
 export function evaluateOrder(unitPrice, quantity, stock, hasDiscountCode) {
   // =========================================================================
   // STAP 1 — WORKED EXAMPLE (Al voor je uitgewerkt: bestudeer hoe dit werkt!)
@@ -26,49 +26,49 @@ export function evaluateOrder(unitPrice, quantity, stock, hasDiscountCode) {
   } else {
     stockBadge = 'Op voorraad';
   }
-
+ 
   // =========================================================================
   // STAP 2 — FADED GUIDANCE (Vul de ontbrekende berekening en conditie aan)
   // =========================================================================
-
+ 
   // 2a. Bereken het subtotaal (unitPrice * quantity).
   //     Let op de randvoorwaarde: als quantity <= 0 of stock === 0, moet subtotal 0 zijn!
   let subtotal = 0;
   if (quantity > 0 && stock > 0) {
     // TODO: Bereken hier het subtotaal (unitPrice vermenigvuldigd met quantity)
-    subtotal = 0;
+    subtotal = quantity * unitPrice;
   }
-
+ 
   // 2b. Ledenkorting: als hasDiscountCode waar (true) is ÉN subtotal minimaal 50 is,
   //     krijgt de klant 10% korting (subtotal * 0.10).
   let discountAmount = 0;
   // TODO: Pas 'false' hieronder aan naar de juiste conditie met &&
-  if (false) {
+  if (hasDiscountCode === true && subtotal >= 50) {
     discountAmount = subtotal * 0.1;
   }
-
+ 
   const priceAfterDiscount = subtotal - discountAmount;
-
+ 
   // =========================================================================
   // STAP 3 — ZELFSTANDIG MAKEN (Verzendkosten & Samenvattingstekst)
   // =========================================================================
-
+ 
   // 3a. Verzendkosten-regel (denk als een tester aan de randgevallen!):
   //     - Is het winkelmandje leeg (priceAfterDiscount === 0)? Dan zijn verzendkosten 0!
   //     - Is priceAfterDiscount >= 50? Gratis verzending: 0!
   //     - Anders betaalt de klant 4.95 verzendkosten.
   let shippingCost = 0;
   // TODO: Schrijf hier zelf de if / else if / else voor shippingCost:
-
+ 
   const finalTotal = priceAfterDiscount + shippingCost;
-
+ 
   // 3b. Maak met backticks (`...`) een nette samenvatting in 'summaryText':
   //     - Als finalTotal === 0: "Je winkelmandje bij CodeCart is leeg."
   //     - Anders bijv.: "Bestelling van 2 artikel(en) — Eindtotaal: €54.90"
   //       Tip: met finalTotal.toFixed(2) toon je altijd netjes 2 decimalen!
   let summaryText = 'TODO: Vul summaryText in checkoutRules.js';
   // TODO: Schrijf hier de if / else voor summaryText:
-
+ 
   // =========================================================================
   // BONUS / STRETCH (OPTIONEEL) — Wat als quantity > stock?
   // =========================================================================
@@ -79,7 +79,7 @@ export function evaluateOrder(unitPrice, quantity, stock, hasDiscountCode) {
   // - óf je vóór Stap 2a met een extra variabele (bijv. `let effectiveQuantity = quantity`)
   //   het aantal begrenst op `stock` en `stockBadge` bijwerkt (zo blijven korting en
   //   verzendkosten automatisch kloppen zonder code te herhalen).
-
+ 
   // Verander niets aan dit return-blok (de CodeCart webshop leest deze waarden uit):
   return {
     stockBadge,
