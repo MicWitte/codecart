@@ -42,3 +42,14 @@ console.log('Waarde van rightResult:', rightResult); // 50
 // c) Roep beide functies aan en print het eindresultaat.
 
 // Schrijf hieronder jouw code:
+function applyPercentageDiscount(amount, percentage) {
+  return amount * (1 - percentage/100);
+}
+
+const formatEuro = (amount) => amount.toFixed(2);
+
+const priceAfterDiscount = applyPercentageDiscount(50, 15)
+const formattedPriceAfterDiscount = formatEuro(priceAfterDiscount)
+
+console.log('priceAfterDiscount value: ',priceAfterDiscount)
+console.log('formattedPriceAfterDiscount value: ', formattedPriceAfterDiscount)
