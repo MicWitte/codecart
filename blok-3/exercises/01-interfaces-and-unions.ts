@@ -46,3 +46,31 @@ console.log(formatWelcomeBanner(demoCustomer));
 //    - trackingCode?: string (optioneel!)
 // c) Schrijf een getypeerde functie 'describeOrder(order: OrderSummary): string'
 //    en test bewust wat Error Lens doet als je status: 'verloren' probeert mee te geven!
+
+type OrderStatus = 'draft' | 'paid' | 'shipped';
+
+interface OrderSummary {
+  orderId: string;
+  totalAmount: number;
+  status: OrderStatus;
+  trackingCode?: string;
+}
+
+function describeOrder(order: OrderSummary): string {
+  if (order.status === "draft") {
+    return `Uw order met ID ${order.orderId} is nog niet betaald.`
+  }
+  if (order.status === "paid") {
+    return `Wij hebben uw betaling ontvangen. Uw order met ID ${order.orderId} wordt zo spoedig mogelijk verzonden.`
+  }
+  return `Uw order met ID ${order.orderId} is onderweg! Volg hier uw bestelling: ${order.trackingCode}`
+}
+
+const demoOrder: OrderSummary = {
+  orderId: '10A',
+  totalAmount: 100,
+  status: 'shipped',
+  trackingCode: 'Testcode123'
+}
+
+console.log(describeOrder(demoOrder));
