@@ -46,5 +46,10 @@ function reserveStock(productId: number, requestedQty: number): string {
 // Roep hieronder `reserveStock(2, 1)` én `reserveStock(1, 2)` aan binnen een `try / catch`-blok,
 // zodat het script NIET crasht bij de uitverkochte Laptop Standaard, maar netjes de foutboodschap
 // print met `if (error instanceof Error) { console.log(error.message); }`.
+try {
+  reserveStock(1, 2);
+} catch (err) {
+  console.log('Error')
+}
 
 console.log('Test jouw try / catch hieronder:');
