@@ -109,12 +109,38 @@ export class CheckoutService {
    */
   async validateAndCheckout(input: CheckoutInput): Promise<OrderConfirmation> {
     // TODO: Bouw hier zelfstandig de volledige asynchrone checkout-stroom (met try / catch)!
+    try {
+      //const itemsInBasket = input.items.filter(leftOver => leftOver.quantity > 0);
+      if (input.items.length === 0) {
+        throw new Error('Winkelmand is leeg.');
+      }
+
+      for (const item of input.items) {
+        const available = await verifyStockInWarehouse(item.product.id, item.quantity);
+        if (!available) {
+          return {
+            orderNumber: 'N/A',
+            paidAmount: 0,
+            status: 'failed',
+            message: `Helaas, ${item.product.name} is net niet meer op voorraad in het magazijn.`
+          };
+        }
+      }    
+
+    return {
+      orderNumber: 'N/A',
+      paidAmount: 0,
+      status: 'failed',
+      message: 'TODO: Implementeer validateAndCheckout in checkoutService.ts'
+    }
+    } catch (error) {
     return {
       orderNumber: 'N/A',
       paidAmount: 0,
       status: 'failed',
       message: 'TODO: Implementeer validateAndCheckout in checkoutService.ts'
     };
+    }
   }
 
   // =========================================================================
